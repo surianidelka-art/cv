@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Digital CV – Delka Suriani</title>
+  <!-- Google Fonts & Font Awesome untuk Ikon -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* =========================================
+       1. VARIABEL WARNA (SESUAI PALET GAMBAR)
+       ========================================= */
+    :root {
+      --bg-primary: #0B192C;      /* Dark Navy Base */
+      --bg-secondary: #26425A;    /* Slate Blue Card */
+      --accent-navy: #0F214D;     /* Royal Navy */
+      --accent-blue: #86A8CF;     /* Sky Blue */
+      --accent-pink: #C38EB4;     /* Mauve Pink */
+      --text-main: #E1CBD7;       /* Blush Cream */
+      --text-muted: #a8b8c8;
+      --border-color: rgba(134, 168, 207, 0.25);
+    }
+
+    /* Tema Terang (Fitur Interaktif 1: Theme Switcher) */
+    body.light-mode {
+      --bg-primary: #E1CBD7;
+      --bg-secondary: #ffffff;
+      --accent-navy: #C38EB4;
+      --accent-blue: #26425A;
+      --accent-pink: #0F214D;
+      --text-main: #0B192C;
+      --text-muted: #26425A;
+      --border-color: rgba(11, 25, 44, 0.15);
+    }
+
+    /* =========================================
+       2. PENGATURAN DASAR & TIPOGRAFI
+       ========================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    section {
+      padding: 90px 10%;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: var(--accent-pink);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      font-size: 0.95rem;
+    }
+
+    /* =========================================
+       3. NAVIGASI (NAVBAR)
+       ========================================= */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(11, 25, 44, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 15px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    body.light-mode nav {
+      background: rgba(225, 203, 215, 0.9);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--accent-pink);
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent-pink);
+    }
+
+    #theme-toggle {
+      background: var(--bg-secondary);
+      border: 1px solid var(--accent-pink);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.3s;
+    }
+
+    /* =========================================
+       4. BAGIAN 1: HOME (HERO SECTION)
+       ========================================= */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--accent-navy) 100%);
+      padding-top: 120px;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(195, 142, 180, 0.2);
+      color: var(--accent-pink);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      border: 1px solid var(--accent-pink);
+    }
+
+    .hero-text h1 {
+      font-size: 3.2rem;
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .typing-container {
+      font-size: 1.3rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+      min-height: 32px;
+      margin-bottom: 20px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .btn {
+      padding: 12px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-pink);
+      color: #0B192C;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid var(--accent-blue);
+      color: var(--text-main);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(195, 142, 180, 0.3);
+    }
+
+    .hero-image {
+      flex: 0.8;
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-frame {
+      width: 300px;
+      height: 300px;
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      background: linear-gradient(45deg, var(--accent-pink), var(--accent-blue));
+      padding: 6px;
+      animation: morph 8s ease-in-out infinite;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      background-color: var(--bg-secondary);
+    }
+
+    @keyframes morph {
+      0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+      50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    }
+
+    /* =========================================
+       5. BAGIAN 2: ABOUT ME
+       ========================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      background: var(--bg-secondary);
+      padding: 35px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-list li strong {
+      color: var(--accent-blue);
+      display: inline-block;
+      width: 120px;
+    }
+
+    /* =========================================
+       6. BAGIAN 3: EDUCATION (TIMELINE)
+       ========================================= */
+    .timeline {
+      border-left: 3px solid var(--accent-pink);
+      padding-left: 25px;
+      display: grid;
+      gap: 25px;
+    }
+
+    .timeline-item {
+      background: var(--bg-secondary);
+      padding: 22px;
+      border-radius: 15px;
+      position: relative;
+      border: 1px solid var(--border-color);
+    }
+
+    .timeline-item::before {
+      content: '';
+      width: 14px;
+      height: 14px;
+      background: var(--accent-blue);
+      border: 3px solid var(--bg-primary);
+      border-radius: 50%;
+      position: absolute;
+      left: -34px;
+      top: 25px;
+    }
+
+    .timeline-date {
+      color: var(--accent-pink);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* =========================================
+       7. BAGIAN 4: SKILLS (INTERAKTIF TAB & BAR)
+       ========================================= */
+    .skill-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .tab-btn {
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: 1px solid var(--accent-blue);
+      background: transparent;
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-blue);
+      color: #0B192C;
+    }
+
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--bg-secondary);
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px solid var(--border-color);
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-primary);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink));
+      border-radius: 10px;
+      transition: width 1s ease-in-out;
+    }
+
+    /* =========================================
+       8. BAGIAN 5: EXPERIENCE & ACHIEVEMENT
+       ========================================= */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .exp-card {
+      background: var(--bg-secondary);
+      padding: 25px;
+      border-radius: 16px;
+      border-top: 4px solid var(--accent-pink);
+      transition: transform 0.3s;
+    }
+
+    .exp-card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* =========================================
+       9. BAGIAN 6: PORTFOLIO (FILTER & MODAL)
+       ========================================= */
+    .filter-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 20px;
+      background: var(--bg-secondary);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-pink);
+      color: #0B192C;
+      font-weight: 700;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      background: var(--bg-secondary);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-pink);
+    }
+
+    .project-banner {
+      height: 150px;
+      background: linear-gradient(135deg, var(--accent-navy), var(--accent-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: #E1CBD7;
+    }
+
+    .project-body {
+      padding: 20px;
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      color: var(--accent-pink);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* Modal Popup (Fitur Interaktif) */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(11, 25, 44, 0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: var(--bg-secondary);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      border: 2px solid var(--accent-pink);
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px; right: 20px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--accent-pink);
+    }
+
+    /* =========================================
+       10. BAGIAN 7: CONTACT ME
+       ========================================= */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      background: var(--bg-secondary);
+      padding: 35px;
+      border-radius: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: var(--accent-navy);
+      color: #E1CBD7;
+      font-size: 0.9rem;
+    }
+
+    /* Responsif Mobile */
+    @media (max-width: 768px) {
+      #home, .about-grid, .contact-wrapper {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        text-align: center;
+      }
+      .nav-links { display: none; }
+      .hero-buttons { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGASI UTAMA -->
+  <nav>
+    <div class="logo">DELKA.CV</div>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact Me</a></li>
+    </ul>
+    <!-- FITUR INTERAKTIF 1: Dark/Light Theme Switcher -->
+    <button id="theme-toggle" title="Ganti Tema"><i class="fas fa-adjust"></i> Tema</button>
+  </nav>
+
+  <!-- 1. BAGIAN HOME -->
+  <section id="home">
+    <div class="hero-text">
+      <span class="badge"><i class="fas fa-sparkles"></i> Welcome to My Digital CV</span>
+      <h1>Halo, Saya <br><span style="color: var(--accent-pink);">Delka Suriani</span></h1>
+      <!-- FITUR INTERAKTIF 2: Dynamic Typing Effect -->
+      <div class="typing-container">
+        <span id="typing-text"></span><span class="cursor">|</span>
+      </div>
+      <p style="color: var(--text-muted); max-width: 550px;">
+        Mahasiswa Sistem Informasi yang berfokus pada perancangan prototipe antarmuka web (UI/UX), tata kelola teknologi informasi, dan pemodelan sistem informasi.
+      </p>
+      <div class="hero-buttons">
+        <a href="#portfolio" class="btn btn-primary">Lihat Karya Saya</a>
+        <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="photo-frame">
+        <!-- Ganti src di bawah dengan file foto pribadimu -->
+        <img src="images/WhatsApp Image pdh.jpg " alt="Foto Profil Delka Suriani" onerror="this.src='https://via.placeholder.com/300x300/26425A/E1CBD7?text=Foto+Profil'">
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BAGIAN ABOUT ME -->
+  <section id="about">
+    <h2 class="section-title"><i class="fas fa-user-astronaut"></i> About Me</h2>
+    
+    <div class="about-grid">
+      <div>
+        <h3 style="color: var(--accent-blue); margin-bottom: 12px; ">Profil Singkat</h3>
+        <p style="margin-bottom: 15px; text-align: justify; line-height: 1.8;">
+          Halo! Saya Delka Suriani, sebagai mahasiswa Teknologi Informasi yang memiliki ketertarikan pada perkembangan teknologi digital, 
+          khususnya pengembangan website, kecerdasan buatan (Artificial Intelligence), dan desain antarmuka pengguna.tentunya saya senang 
+          mempelajari bagaimana teknologi dapat dimanfaatkan untuk menyelesaikan permasalahan dan memberikan kemudahan dalam kehidupan sehari-hari.
+          Bagi saya, setiap proyek merupakan kesempatan untuk belajar, berkembang, dan menciptakan sesuatu yang memiliki nilai guna, 
+          dengan begitu saya bisa mengembangkan kemampuan teknis, kreativitas, serta kemampuan berpikir kritis melalui berbagai proyek dan pengalaman akademik.
+        </p>
+        <p>
+          Saya percaya bahwa teknologi yang baik tidak hanya kuat secara fungsional, tetapi juga mudah dipahami dan nyaman digunakan oleh masyarakat luas.
+        </p>
+      </div>
+      <div>
+        <h3 style="color: var(--accent-blue); margin-bottom: 12px;">Biodata Pribadi</h3>
+        <ul class="info-list">
+          <li><strong>Nama:</strong> Delka Suriani</li>
+          <li><strong>Domisili:</strong> Aceh, Indonesia</li>
+          <li><strong>Bidang:</strong> Sistem Informasi & UI/UX</li>
+          <li><strong>Bahasa:</strong> Indonesia, English</li>
+          <li><strong>Status:</strong> Mahasiswa / Open to Work</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BAGIAN EDUCATION -->
+  <section id="education">
+    <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+    <p class="section-subtitle">Riwayat pendidikan formal dan fokus pembelajaran akademik.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="timeline-date">2023 – Sekarang</span>
+        <h3>S1 Sistem Informasi</h3>
+        <p style="color: var(--accent-blue); font-weight: 600;">Perguruan Tinggi</p>
+        <p style="margin-top: 8px; font-size: 0.92rem;">
+          Mempelajari analisis perancangan sistem, pemodelan data Geographic Information System (GIS), tata kelola TI (COBIT 5 & COBIT 2019), serta pengembangan aplikasi web.
+        </p>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">2020 – 2023</span>
+        <h3>Sekolah Menengah Atas (SMA)</h3>
+        <p style="color: var(--accent-blue); font-weight: 600;">Jurusan IPA / Umum</p>
+        <p style="margin-top: 8px; font-size: 0.92rem;">
+          Aktif dalam kegiatan akademik, organisasi siswa, dan pengembangan literasi digital dasar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BAGIAN SKILLS -->
+  <section id="skills">
+    <h2 class="section-title"><i class="fas fa-laptop-code"></i> Skills</h2>
+    <p class="section-subtitle">Klik kategori di bawah untuk melihat rincian kompetensi teknis maupun non-teknis.</p>
+
+    <!-- FITUR INTERAKTIF 3: Interactive Skill Category Switcher -->
+    <div class="skill-tabs">
+      <button class="tab-btn active" onclick="switchSkill('hard')">Hard Skills (Teknis)</button>
+      <button class="tab-btn" onclick="switchSkill('soft')">Soft Skills (Profesional)</button>
+    </div>
+
+    <div id="hard-skills" class="skills-container">
+      <div id="hard-skills" class="skills-container">
+    <div class="skill-card">
+        <div class="skill-header">
+            <span>HTML & CSS Web Design</span>
+            <span>90%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 90%;"></div>
+        </div>
+    </div>
+</div>
+      <div class="skill-card">
+        <div class="skill-header"><span>UI/UX Prototyping (Figma)</span><span>88%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 88%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header"><span>Microsoft office</span><span>95%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header"><span>GIS Data Modeling</span><span>80%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header"><span>Website Development</span><span>85%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+      </div>
+    </div>
+    
+    
+
+    <div id="soft-skills" class="skills-container" style="display: none;">
+      <div class="skill-card">
+        <div class="skill-header"><span>Public Speaking & Presentation</span><span>88%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 88%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header"><span>Spoken English Communication</span><span>82%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 82%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header"><span>Visual & Aesthetic Detail</span><span>92%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 92%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header"><span>Analytical Problem Solving</span><span>86%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 86%;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BAGIAN EXPERIENCE & ACHIEVEMENT -->
+  <section id="experience">
+    <h2 class="section-title"><i class="fas fa-award"></i> Experience & Achievement</h2>
+
+    <div class="exp-grid">
+      <div class="exp-card">
+        <span class="timeline-date">2026</span>
+        <h3 style="margin: 8px 0;">Kerja Praktek – Web Prototype Designer</h3>
+        <p style="color: var(--accent-blue); font-size: 0.9rem; margin-bottom: 10px;">Dinas Perpustakaan dan Kearsipan Aceh Barat</p>
+        <p style="font-size: 0.9rem;">
+          Merancang prototipe website sebagai media informasi dan layanan digital terpadu untuk meningkatkan aksesibilitas layanan perpustakaan kepada masyarakat.
+        </p>
+      </div>
+
+      <div class="exp-card">
+        <span class="timeline-date">2026</span>
+        <h3 style="margin: 8px 0;">IT Governance & Audit Analyst (Project)</h3>
+        <p style="color: var(--accent-blue); font-size: 0.9rem; margin-bottom: 10px;">Studi Evaluasi COBIT 2019 & MEA 01</p>
+        <p style="font-size: 0.9rem;">
+          Melakukan pemetaan tingkat kapabilitas dan kematangan operasional TI (DSS01 Managed Operations) untuk menyusun rekomendasi perbaikan sistem.
+        </p>
+      </div>
+
+      <div class="exp-card">
+        <span class="timeline-date">2026</span>
+        <h3 style="margin: 8px 0;">Spoken English Video Challenge</h3>
+        <p style="color: var(--accent-blue); font-size: 0.9rem; margin-bottom: 10px;">Academic English & Public Speaking</p>
+        <p style="font-size: 0.9rem;">
+          Menyelesaikan tantangan membaca dan berbicara bahasa Inggris di depan kamera secara konsisten sebagai bagian dari pengembangan komunikasi profesional.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BAGIAN PORTFOLIO -->
+  <section id="portfolio">
+    <h2 class="section-title"><i class="fas fa-folder-open"></i> Portfolio</h2>
+
+
+    <!-- FITUR INTERAKTIF 4: Portfolio Category Filter -->
+    <div class="filter-buttons">
+      <button class="filter-btn active" onclick="filterPortfolio('all', this)">Semua Karya</button>
+      <button class="filter-btn" onclick="filterPortfolio('web', this)">Web & UI/UX</button>
+      <button class="filter-btn" onclick="filterPortfolio('sistem', this)">Analisis Sistem & GIS</button>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="project-card" data-category="web">
+        <div class="project-banner"><i class="fas fa-book-reader"></i></div>
+        <div class="project-body">
+          <span class="project-tag">Web & UI/UX</span>
+          <h3 style="margin: 8px 0;">Prototype Web Layanan Perpustakaan</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 15px;">
+            Desain antarmuka layanan katalog digital dan informasi publik Dinas Perpustakaan dan Kearsipan Aceh Barat.
+          </p>
+          <!-- FITUR INTERAKTIF 5: Project Detail Modal -->
+          <button class="btn btn-outline" style="padding: 6px 16px; font-size: 0.85rem;" 
+            onclick="openModal('Prototype Web Layanan Perpustakaan', 'Proyek Kerja Praktek yang berfokus pada penyederhanaan alur pencarian buku, pendaftaran anggota secara daring, dan informasi kegiatan literasi daerah.')">
+            Detail Proyek
+          </button>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="sistem">
+        <div class="project-banner"><i class="fas fa-map-marked-alt"></i></div>
+        <div class="project-body">
+          <span class="project-tag">Analisis Sistem & GIS</span>
+          <h3 style="margin: 8px 0;">Pemodelan Data Spasial (GIS)</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 15px;">
+            Perancangan struktur basis data geografis untuk pemetaan fasilitas layanan publik berbasis lokasi.
+          </p>
+          <button class="btn btn-outline" style="padding: 6px 16px; font-size: 0.85rem;"
+            onclick="openModal('Pemodelan Data Spasial (GIS)', 'Membangun skema relasi data spasial dan atribut non-spasial untuk mempermudah visualisasi sebaran lokasi fasilitas umum.')">
+            Detail Proyek
+          </button>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="web">
+        <div class="project-banner"><i class="fas fa-id-card"></i></div>
+        <div class="project-body">
+          <span class="project-tag">Web & UI/UX</span>
+          <h3 style="margin: 8px 0;">Personal Interactive Digital CV</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 15px;">
+            Website portofolio interaktif responsif menggunakan HTML5, CSS3 Custom Palette, dan JavaScript DOM.
+          </p>
+          <button class="btn btn-outline" style="padding: 6px 16px; font-size: 0.85rem;"
+            onclick="openModal('Personal Interactive Digital CV', 'Dibangun dari nol dengan struktur semantik HTML5, skema warna kustom Midnight Navy & Mauve, serta fitur interaktif tanpa framework eksternal.')">
+            Detail Proyek
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL POPUP UNTUK PORTFOLIO -->
+  <div id="projectModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">×</span>
+      <h3 id="modalTitle" style="color: var(--accent-pink); margin-bottom: 12px;">Judul Proyek</h3>
+      <p id="modalDesc" style="font-size: 0.95rem; line-height: 1.7;"></p>
+    </div>
+  </div>
+
+  <!-- 7. BAGIAN CONTACT ME -->
+  <section id="contact">
+    <h2 class="section-title"><i class="fas fa-paper-plane"></i> Contact Me</h2>
+    <p class="section-subtitle">Tertarik berkolaborasi atau berdiskusi? Kirim pesan langsung melalui formulir di bawah.</p>
+
+    <div class="contact-wrapper">
+      <div>
+        <h3 style="color: var(--accent-blue); margin-bottom: 15px;">Informasi Kontak</h3>
+        <p style="margin-bottom: 20px; font-size: 0.95rem;">
+          Jika kamu ingin bertanya, berdiskusi, atau bekerja sama, silahkan kirim pesan melalui formulir ini.
+        </p>
+        <p style="margin-bottom: 12px;"><i class="fas fa-envelope" style="color: var(--accent-pink); width: 25px;"></i> delka.suriani@email.com</p>
+        <p style="margin-bottom: 12px;"><i class="fas fa-map-marker-alt" style="color: var(--accent-pink); width: 25px;"></i> Aceh Barat, Indonesia</p>
+        <p style="margin-bottom: 12px;"><i class="fab fa-linkedin" style="color: var(--accent-pink); width: 25px;"></i> linkedin.com/in/delkasuriani</p>
+      </div>
+
+      <!-- FITUR INTERAKTIF 6: Interactive Contact Form dengan Validasi & Feedback -->
+      <form id="contactForm">
+        <div class="form-group">
+          <input type="text" id="senderName" placeholder="Nama Lengkap Anda" required>
+        </div>
+        <div class="form-group">
+          <input type="email" id="senderEmail" placeholder="Alamat Email Anda" required>
+        </div>
+        <div class="form-group">
+          <textarea id="senderMessage" rows="4" placeholder="Tulis pesan Anda di sini..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan Sekarang</button>
+        <p id="formFeedback" style="margin-top: 12px; font-size: 0.9rem; color: var(--accent-blue); font-weight: 600;"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Delka Suriani – My Digital CV. Dibuat menggunakan HTML5, CSS3 & JavaScript.</p>
+  </footer>`
+
+  <!-- =========================================
+       JAVASCRIPT UNTUK FITUR INTERAKTIF
+       ========================================= -->
+  <script>
+    // 1. Fitur Interaktif: Dark / Light Mode Switcher
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+    });
+
+    // 2. Fitur Interaktif: Efek Mengetik Otomatis (Typing Effect)
+    const roles = [
+      "Information Systems Student",
+      "UI/UX & Web Prototype Designer",
+      "IT Governance Enthusiast"
+    ];
+    let roleIndex = 0;
+    let charIndex = 0;
+    const typingElement = document.getElementById('typing-text');
+
+    function typeEffect() {
+      if (charIndex < roles[roleIndex].length) {
+        typingElement.textContent += roles[roleIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(typeEffect, 80);
+      } else {
+        setTimeout(eraseEffect, 1800);
+      }
+    }
+
+    function eraseEffect() {
+      if (charIndex > 0) {
+        typingElement.textContent = roles[roleIndex].substring(0, charIndex - 1);
+        charIndex--;
+        setTimeout(eraseEffect, 45);
+      } else {
+        roleIndex = (roleIndex + 1) % roles.length;
+        setTimeout(typeEffect, 400);
+      }
+    }
+    document.addEventListener("DOMContentLoaded", typeEffect);
+
+    // 3. Fitur Interaktif: Tab Switcher pada Bagian Skills
+    function switchSkill(type) {
+      const hardDiv = document.getElementById('hard-skills');
+      const softDiv = document.getElementById('soft-skills');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      buttons.forEach(btn => btn.classList.remove('active'));
+      if (type === 'hard') {
+        hardDiv.style.display = 'grid';
+        softDiv.style.display = 'none';
+        buttons[0].classList.add('active');
+      } else {
+        hardDiv.style.display = 'none';
+        softDiv.style.display = 'grid';
+        buttons[1].classList.add('active');
+      }
+    }
+
+    // 4. Fitur Interaktif: Filter Kategori Portfolio
+    function filterPortfolio(category, btnElement) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 5. Fitur Interaktif: Modal Popup Detail Proyek
+    function openModal(title, desc) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('projectModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('projectModal').style.display = 'none';
+    }
+
+    // 6. Fitur Interaktif: Validasi & Respon Formulir Kontak
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value;
+      const feedback = document.getElementById('formFeedback');
+      feedback.textContent = `Terima kasih, ${name}! Pesan Anda telah berhasil disimulasikan terkirim.`;
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
